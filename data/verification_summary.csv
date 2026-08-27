@@ -1,0 +1,6 @@
+check,case,cells_millions,CL,CD,notes
+mesh_sensitivity,18mm surface target,1.4,-2.7663,1.1943,adopted for the sweep
+mesh_sensitivity,12mm surface target,3.0,-2.7749,1.2028,finer comparison case
+pipeline_rebuild,build 1 - Boolean in SolidWorks,1.4,-2.7570,1.1950,first architecture
+pipeline_rebuild,build 2 - two-part no transform,1.4,-2.7740,1.2030,intermediate
+pipeline_rebuild,build 3 - transform in chain,1.4,-2.7660,1.1940,final architecture
