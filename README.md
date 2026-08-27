@@ -95,7 +95,7 @@ sweep.py
 
 Four verification checks, all completed before any result was used. Three vary one aspect of the setup and report how much the answer moves; none is a formal independence study, which would need a third refinement level and a convergence order. The fourth is a reproducibility check rather than a sensitivity study.
 
-Underlying values for all four are in [`data/verification_summary.csv`](data/verification_summary.csv).
+Underlying values for the mesh and rebuild checks are in [`data/verification_summary.csv`](data/verification_summary.csv). The Reynolds and turbulence-model comparisons use the full sweep CSVs in `data/`.
 
 ![Verification checks](plots/08_sensitivity.png)
 
@@ -104,11 +104,11 @@ Underlying values for all four are in [`data/verification_summary.csv`](data/ver
 | Check | What it tests | Result |
 |---|---|---|
 | Mesh sensitivity | how much the answer moves with cell count | 0.3% C<sub>L</sub> across a 2.1× change `[M]` |
-| Pipeline reproducibility | whether the workflow gives the same answer twice | 0.7% across three independent rebuilds `[M]` |
+| Pipeline reproducibility | whether the workflow gives the same answer twice | within 0.8% across three independent rebuilds `[M]` |
 | Reynolds-number sensitivity | how much the coefficients move with speed | 0.49% mean C<sub>L</sub>, 15.0 → 10.84 m/s `[M]` |
 | Turbulence-model sensitivity | how much the physics model moves the result | 1.54% max C<sub>L</sub>, S-A vs k-ω SST `[M]` |
 
-The mesh check had a practical consequence. The coarser mesh used 53% fewer cells and reduced runtime by 68%, with changes of 0.3% in C<sub>L</sub> and 0.7% in C<sub>D</sub> for the tested case, so it was adopted for the sweep.
+The mesh check had a practical consequence. The coarser mesh used 53% fewer cells, with changes of 0.3% in C<sub>L</sub> and 0.7% in C<sub>D</sub> for the tested case, so it was adopted for the sweep. Cases on the adopted mesh averaged 12.6 min on 8 cores.
 
 <!-- To add a mesh image: upload to plots/mesh_surface.png and uncomment -->
 <!-- ![Surface mesh](plots/mesh_surface.png) -->
@@ -127,7 +127,7 @@ Lift peaks at +3°. Drag peaks at +6°. There are three degrees in between where
 
 A vehicle-level lap time model tabulates lap time against SCL and SCD `[T]`. Taking local gradients at the baseline gives −0.490 s per unit SCL and +0.845 s per unit SCD. The ratio matters more than either figure: a change must return **more than 1.725 units of downforce per unit of drag** to make the car faster.
 
-Under the assumed installation scaling, the maximum-downforce setting is predicted to run 0.089 s/lap slower than the optimum — roughly 2 s across an estimated 20–22 lap endurance event `[E]`.
+Under the assumed installation scaling, the maximum-downforce setting is predicted to run 0.089 s/lap slower than the optimum — roughly 2 s across an estimated 20–22-lap endurance event `[E]`.
 
 ### Average and marginal efficiency disagree
 
@@ -137,7 +137,7 @@ Under the assumed installation scaling, the maximum-downforce setting is predict
 
 In the reference full-car dataset, rear-wing L/D is 2.044 `[T]`, above the model's local break-even value of 1.725. However, the marginal return from increasing angle is already below that threshold.
 
-Computed with the same assumed installation scaling as the lap-time plot, the marginal rate is 0.906 at the baseline and 0.674 three degrees steeper. The crossing sits between −18° and −15°, consistent with the predicted optimum.
+Computed with the same assumed installation scaling as the lap-time plot, the marginal rate is 0.906 at the baseline and 0.674 three degrees steeper. It falls below the break-even threshold after −15°: the −18° to −15° increment returns 2.040, the −15° to −12° increment returns 1.563. That places the changeover at −15°, consistent with the predicted optimum.
 
 An average above threshold and a marginal rate below it point in opposite directions. Only the second says whether further angle is worth adding.
 
@@ -207,7 +207,7 @@ Applying these as assumed installation scaling factors moves the predicted optim
 ## Limitations
 
 - **Angles are relative.** Measured from the CAD as supplied. The absolute mounting angle is unknown.
-- **Isolated wing.** No car body, ground effect or upstream wake. Quantified above rather than ignored.
+- **Isolated wing.** No car body, ground effect or upstream wake. Their possible effect is explored through assumed scaling, not physically validated.
 - **Steady RANS in separated flow.** Above +6° the flow separates and is inherently unsteady. Force monitors converged; residuals plateaued higher than in attached cases.
 - **Lap-time model applied to one component.** The rear wing was varied with everything else fixed. Real changes shift aerodynamic balance, which the model treats separately.
 - **Local linearisation.** The gradients are valid near the reference baseline, not across the whole table.
@@ -228,7 +228,8 @@ Applying these as assumed installation scaling factors moves the predicted optim
 │   ├── sweep_10.84ms_SST.csv    turbulence model comparison, 4 angles
 │   └── verification_summary.csv underlying values for the verification table
 ├── plots/
-└── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
 Simulation files are excluded — they run to gigabytes each.
