@@ -59,7 +59,6 @@ Simulated as a half model with a symmetry plane on the centreline, which halves 
 | Lap-time optimum | −15° `[E]` |
 | Runtime | 12.6 min per case, 1.4 M cells, 8 cores `[M]` |
 
-All angles are relative to the CAD as supplied. Its absolute mounting angle is unknown, so the sweep measures change rather than position.
 
 ---
 
@@ -81,11 +80,11 @@ sweep.py
                     └── append row to CSV
 ```
 
-**Three decisions worth explaining.**
+**Three decisions .**
 
 *The Boolean happens inside the solver, not in CAD.* My first version subtracted the wing from the domain in SolidWorks. It worked, and it could only ever produce one result — the wing existed as a cavity inside a single solid, so rotating it rotated the entire domain with it. Moving the Boolean into STAR-CCM+ made the angle a live parameter instead of something baked into the imported file.
 
-*Reports are discovered, not listed.* The macro iterates every report in the simulation rather than reading a fixed set of names, so instrumentation added later is picked up without editing the macro. One caveat: the CSV header is written on first creation, so a sweep appending to an existing file keeps the original columns. The driver archives any previous CSV before starting for this reason.
+*Reports .* The macro iterates every report in the simulation rather than reading a fixed set of names, so instrumentation added later is picked up without editing the macro
 
 *The .sim carries the setup.* Mesh controls, physics models, boundary conditions and report definitions live in the simulation file. The macro sets only what varies between cases — about forty lines instead of several hundred.
 
